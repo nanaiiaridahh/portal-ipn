@@ -1,0 +1,23 @@
+# Catatan Error & Solusi (Bahan Refleksi Praktikum)
+
+Daftar kendala nyata yang terjadi selama pengerjaan proyek dari Tahap 1 hingga selesai:
+
+1. **Tahap 1 — PHP Default Masih 8.2.12 (XAMPP)**
+   - **Gejala:** `composer create-project laravel/laravel` otomatis memasang Laravel 12 karena `php -v` di PATH masih `8.2.12` (Laravel 13 butuh PHP 8.3+).
+   - **Penyebab:** PHP 8.2.12 dari XAMPP berada lebih awal di variabel `PATH` Windows, dan `%USERPROFILE%\.config\herd-lite\bin\php.exe` tidak tersedia.
+   - **Solusi:** Memasang dan memakai **PHP 8.3.38** dari WinGet serta mengaktifkan ekstensi wajib di `php.ini` (`pdo_mysql`, `pdo_pgsql`, `pdo_sqlite`, `gd`, `curl`, `mbstring`, `openssl`, `zip`, `fileinfo`), lalu mengatur `platform.php` ke `8.3.38`.
+
+2. **Tahap 1 — Skrip PowerShell (`npm.ps1` / `opencode.ps1`) Diblokir ExecutionPolicy**
+   - **Gejala:** Menjalankan `npm -v` atau `opencode --version` di PowerShell memunculkan error `PSSecurityException: running scripts is disabled on this system`.
+   - **Penyebab:** Kebijakan eksekusi skrip PowerShell di Windows membatasi file `.ps1`.
+   - **Solusi:** Memanggil biner `.cmd` secara langsung (`npm.cmd`, `opencode.cmd`).
+
+3. **Tahap 1 & 2 — Error `EPERM: operation not permitted, mkdir` di Sandbox**
+   - **Gejala:** Perintah `npm install -g` dan `opencode.cmd --version` gagal membuat direktori di `AppData` saat dijalankan di dalam sandbox.
+   - **Penyebab:** Pembatasan tulis ke direktori profil pengguna di luar workspace.
+   - **Solusi:** Menjalankan perintah instalasi global npm di luar sandbox (`BypassSandbox`).
+
+4. **Tahap 2 — Koneksi Agent ke Google Stitch MCP (`conversation_send_message` / `file_save`)**
+   - **Gejala:** `project_create` dan `project_list` berhasil, namun pemanggilan `conversation_send_message` / `file_save` via MCP mengembalikan `Request contains an invalid argument` / `fetch failed`, dan `stitch.cmd status --json` melaporkan `canvas.present: false` di CLI.
+   - **Penyebab:** API key tersimpan di credential plugin IDE sehingga CLI lokal belum membaca `STITCH_API_KEY`, dan skema argumen MCP Canvas V2 berbeda untuk pesan langsung.
+   - **Solusi:** Proyek Stitch tetap dibuat melalui akun resmi, lalu spesifikasi desain (`DESIGN.md`) dan 4 halaman HTML referensi (`beranda.html`, `komoditas.html`, `komoditas-detail.html`, `admin-komoditas.html`) diekspor/disimpan ke folder `design/`.

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Kelola Komoditas IPN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-100 text-stone-900 antialiased min-h-screen flex">
+  <aside class="w-64 bg-[#14532D] text-white p-5 hidden md:flex flex-col justify-between">
+    <div class="space-y-6">
+      <div class="font-bold text-lg">Admin IPN</div>
+      <nav class="space-y-1 text-sm">
+        <a href="#" class="block px-3 py-2 rounded-lg hover:bg-white/10">Dashboard</a>
+        <a href="#" class="block px-3 py-2 rounded-lg hover:bg-white/10">Berita</a>
+        <a href="#" class="block px-3 py-2 rounded-lg hover:bg-white/10">Pengumuman</a>
+        <a href="#" class="block px-3 py-2 rounded-lg bg-white/15 font-semibold">Katalog Komoditas</a>
+        <a href="#" class="block px-3 py-2 rounded-lg hover:bg-white/10">Program Studi</a>
+        <a href="#" class="block px-3 py-2 rounded-lg hover:bg-white/10">Fasilitas</a>
+        <a href="#" class="block px-3 py-2 rounded-lg hover:bg-white/10">Manajemen Pengguna</a>
+      </nav>
+    </div>
+    <p class="text-xs text-emerald-200">Role: Admin</p>
+  </aside>
+  <main class="flex-1 p-6 space-y-6">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-[#14532D]">Kelola Katalog Komoditas</h1>
+      <a href="#" class="px-4 py-2 rounded-lg bg-[#D97706] text-white text-sm font-semibold">+ Tambah Komoditas</a>
+    </div>
+    <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-stone-50 border-b border-stone-200 text-xs uppercase text-stone-500">
+          <tr>
+            <th class="px-4 py-3">Komoditas</th>
+            <th class="px-4 py-3">Kategori</th>
+            <th class="px-4 py-3">Lokasi Petak</th>
+            <th class="px-4 py-3">Status</th>
+            <th class="px-4 py-3 text-right">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200">
+          <tr>
+            <td class="px-4 py-3 font-semibold">Melon Golden IPN-3 <span class="block text-xs italic font-normal text-stone-500">Cucumis melo L.</span></td>
+            <td class="px-4 py-3">Hortikultura</td>
+            <td class="px-4 py-3">Greenhouse B2</td>
+            <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[#14532D] text-xs font-semibold">Aktif</span></td>
+            <td class="px-4 py-3 text-right space-x-2"><a href="#" class="text-[#14532D] font-semibold">Edit</a><a href="#" class="text-red-600 font-semibold">Hapus</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

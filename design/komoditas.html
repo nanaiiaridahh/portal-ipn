@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Komoditas Kebun Percobaan — IPN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#FAFAF9] text-stone-900 antialiased">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div class="bg-[#14532D] text-white rounded-2xl p-6 sm:p-8 space-y-4">
+      <h1 class="text-2xl sm:text-3xl font-bold">Katalog Komoditas Kebun Percobaan</h1>
+      <p class="text-sm text-emerald-100 max-w-2xl">Daftar varietas dan komoditas unggulan yang dibudidayakan serta diteliti di Kebun Percobaan Institut Pertanian Nusantara.</p>
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <input type="text" placeholder="Cari nama komoditas atau nama ilmiah..." class="w-full sm:max-w-md px-4 py-2.5 rounded-lg text-stone-900 text-sm bg-white" />
+        <button class="px-5 py-2.5 rounded-lg bg-[#D97706] text-white text-sm font-semibold">Cari</button>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1 text-xs font-semibold">
+        <span class="px-3 py-1.5 rounded-full bg-white text-[#14532D]">Semua</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/15 text-white">Pangan</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/15 text-white">Hortikultura</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/15 text-white">Perkebunan</span>
+        <span class="px-3 py-1.5 rounded-full bg-white/15 text-white">Tanaman Obat</span>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm">
+        <div class="h-44 bg-emerald-100 flex items-center justify-center text-emerald-800 text-sm font-semibold">Foto Komoditas</div>
+        <div class="p-5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#14532D] font-semibold">Hortikultura</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Aktif</span>
+          </div>
+          <h2 class="font-bold text-lg">Melon Golden IPN-3</h2>
+          <p class="text-xs italic text-stone-500">Cucumis melo L.</p>
+          <p class="text-xs text-stone-600">Petak Greenhouse B2 &bull; Panen: 65 HST</p>
+          <a href="komoditas-detail.html" class="inline-block pt-2 text-sm font-semibold text-[#14532D] hover:underline">Lihat Detail &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
