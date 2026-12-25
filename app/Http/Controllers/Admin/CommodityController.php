@@ -17,8 +17,10 @@ class CommodityController extends Controller
         $search = $request->string('q')->trim()->toString();
 
         $commodities = Commodity::query()
-            ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%")
-                ->orWhere('scientific_name', 'like', "%{$search}%"))
+            ->when($search !== '', fn ($q) => $q->where(function ($inner) use ($search) {
+                $inner->whereLike('name', "%{$search}%")
+                    ->orWhereLike('scientific_name', "%{$search}%");
+            }))
             ->latest()
             ->paginate(8)
             ->withQueryString();

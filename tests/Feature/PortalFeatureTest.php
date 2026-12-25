@@ -6,6 +6,8 @@ use App\Models\Commodity;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PortalFeatureTest extends TestCase
@@ -135,5 +137,28 @@ class PortalFeatureTest extends TestCase
             ->assertOk()
             ->assertSee('Kedelai Hitam Nusantara')
             ->assertSee('Glycine max (L.) Merr.');
+    }
+
+    public function test_commodity_image_upload_uses_configured_storage_disk(): void
+    {
+        Storage::fake('public');
+        $editor = User::where('email', 'editor@ipn.ac.id')->firstOrFail();
+
+        $file = UploadedFile::fake()->image('kacang-tanah.jpg', 600, 400);
+
+        $this->actingAs($editor)->post('/admin/commodities', [
+            'name' => 'Kacang Tanah IPN-2',
+            'scientific_name' => 'Arachis hypogaea L.',
+            'category' => 'Pangan',
+            'plot_location' => 'Petak A7',
+            'harvest_season' => '95 HST',
+            'status' => 'aktif',
+            'description' => 'Varietas kacang tanah unggul tahan bercak daun.',
+            'image' => $file,
+        ])->assertRedirect('/admin/commodities');
+
+        $commodity = Commodity::where('slug', 'kacang-tanah-ipn-2')->firstOrFail();
+        $this->assertNotNull($commodity->image_path);
+        Storage::disk('public')->assertExists($commodity->image_path);
     }
 }

@@ -43,14 +43,14 @@
             </div>
         </div>
 
-        <div x-show="open" x-transition class="lg:hidden border-t border-stone-200 bg-white px-4 py-4 space-y-2 text-sm font-medium">
-            <a href="{{ route('home') }}" class="block py-2 text-stone-700 hover:text-[#14532D]">Beranda</a>
+        <div x-show="open" x-cloak x-transition class="lg:hidden border-t border-stone-200 bg-white px-4 py-4 space-y-2 text-sm font-medium">
+            <a href="{{ route('home') }}" @click="open = false" class="block py-2 {{ request()->routeIs('home') ? 'text-[#14532D] font-semibold' : 'text-stone-700 hover:text-[#14532D]' }}">Beranda</a>
             <a href="{{ route('home') }}#visi-misi" @click="open = false" class="block py-2 text-stone-700 hover:text-[#14532D]">Profil &amp; Visi Misi</a>
-            <a href="{{ route('public.study-programs.index') }}" class="block py-2 text-stone-700 hover:text-[#14532D]">Program Studi</a>
-            <a href="{{ route('public.facilities.index') }}" class="block py-2 text-stone-700 hover:text-[#14532D]">Fasilitas</a>
-            <a href="{{ route('public.commodities.index') }}" class="block py-2 text-[#14532D] font-semibold">Katalog Komoditas</a>
-            <a href="{{ route('public.news.index') }}" class="block py-2 text-stone-700 hover:text-[#14532D]">Berita</a>
-            <a href="{{ route('public.announcements.index') }}" class="block py-2 text-stone-700 hover:text-[#14532D]">Pengumuman</a>
+            <a href="{{ route('public.study-programs.index') }}" @click="open = false" class="block py-2 {{ request()->routeIs('public.study-programs.*') ? 'text-[#14532D] font-semibold' : 'text-stone-700 hover:text-[#14532D]' }}">Program Studi</a>
+            <a href="{{ route('public.facilities.index') }}" @click="open = false" class="block py-2 {{ request()->routeIs('public.facilities.*') ? 'text-[#14532D] font-semibold' : 'text-stone-700 hover:text-[#14532D]' }}">Fasilitas</a>
+            <a href="{{ route('public.commodities.index') }}" @click="open = false" class="block py-2 {{ request()->routeIs('public.commodities.*') ? 'text-[#14532D] font-semibold' : 'text-stone-700 hover:text-[#14532D]' }}">Katalog Komoditas</a>
+            <a href="{{ route('public.news.index') }}" @click="open = false" class="block py-2 {{ request()->routeIs('public.news.*') ? 'text-[#14532D] font-semibold' : 'text-stone-700 hover:text-[#14532D]' }}">Berita</a>
+            <a href="{{ route('public.announcements.index') }}" @click="open = false" class="block py-2 {{ request()->routeIs('public.announcements.*') ? 'text-[#14532D] font-semibold' : 'text-stone-700 hover:text-[#14532D]' }}">Pengumuman</a>
             <div class="pt-2 border-t border-stone-100">
                 @auth
                     <a href="{{ route('admin.dashboard') }}" class="block w-full text-center px-4 py-2.5 rounded-lg bg-[#14532D] text-white font-semibold">Panel Admin</a>

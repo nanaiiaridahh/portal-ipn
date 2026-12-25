@@ -27,3 +27,9 @@ Daftar kendala nyata yang terjadi selama pengerjaan proyek dari Tahap 1 hingga s
    - **Penyebab:** Kebijakan npm memblokir `install-scripts` paket baru secara default.
    - **Solusi:** Menjalankan `npm.cmd install -g --allow-scripts=@opencode/cli @opencode/cli` sehingga binary terpasang dan `opencode.cmd --version` menghasilkan `opencode v2.6.7`.
 
+6. **Tahap 4 & 5 — `PublicPortalController` Tertimpa Data Contoh Statis & Pencarian Portabel**
+   - **Gejala:** Setelah Tahap 4 dijalankan di OpenCode, test `test_commodity_crud_validates_input_generates_unique_slug_and_renders_publicly` gagal (`404` pada `/komoditas/{slug}`) karena `PublicPortalController` masih memakai koleksi data statis, belum terhubung ke database. Selain itu `DatabaseSeeder` belum membaca `ADMIN_EMAIL`/`ADMIN_PASSWORD` dari `.env` dan `AuthController` belum memiliki rate limiter.
+   - **Penyebab:** Tahap 4 sengaja menggunakan data contoh sementara, namun integrasi Tahap 5a–5c belum diterapkan ulang ke controller publik.
+   - **Solusi:** Mengembalikan `PublicPortalController` ke query Eloquent dengan `whereLike` (portabel MySQL & PostgreSQL), menambahkan `RateLimiter` di `AuthController`, membaca `ADMIN_EMAIL`/`ADMIN_PASSWORD` di `DatabaseSeeder`, serta menambah test unggah gambar (`Storage::fake('public')`). Seluruh 8 feature test lulus.
+
+

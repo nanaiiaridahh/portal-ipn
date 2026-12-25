@@ -68,7 +68,7 @@ class PublicPortalController extends Controller
 
         $newsList = News::query()
             ->with('author')
-            ->when($search !== '', fn ($q) => $q->where('title', 'like', "%{$search}%"))
+            ->when($search !== '', fn ($q) => $q->whereLike('title', "%{$search}%"))
             ->latest('published_at')
             ->paginate(6)
             ->withQueryString();
@@ -113,9 +113,9 @@ class PublicPortalController extends Controller
             ->when($category !== '', fn ($q) => $q->where('category', $category))
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($inner) use ($search) {
-                    $inner->where('name', 'like', "%{$search}%")
-                        ->orWhere('scientific_name', 'like', "%{$search}%")
-                        ->orWhere('plot_location', 'like', "%{$search}%");
+                    $inner->whereLike('name', "%{$search}%")
+                        ->orWhereLike('scientific_name', "%{$search}%")
+                        ->orWhereLike('plot_location', "%{$search}%");
                 });
             })
             ->orderByDesc('is_featured')
