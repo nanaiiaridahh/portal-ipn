@@ -24,7 +24,7 @@ class ImageUploader
             Storage::disk($disk)->delete($oldPath);
         }
 
-        return $file->store($directory, $disk);
+        return $file->storePublicly($directory, $disk);
     }
 
     public static function delete(?string $path): void
@@ -50,6 +50,17 @@ class ImageUploader
             return $path;
         }
 
-        return Storage::disk(self::disk())->url($path);
+        $disk = self::disk();
+
+        if ($disk === 's3' && ! config('filesystems.disks.s3.url')) {
+            $endpoint = rtrim((string) config('filesystems.disks.s3.endpoint'), '/');
+            $bucket = (string) config('filesystems.disks.s3.bucket');
+            if ($endpoint !== '' && $bucket !== '' && str_ends_with($endpoint, '/storage/v1/s3')) {
+                $base = substr($endpoint, 0, -strlen('/storage/v1/s3'));
+                return "{$base}/storage/v1/object/public/{$bucket}/" . ltrim($path, '/');
+            }
+        }
+
+        return Storage::disk($disk)->url($path);
     }
 }
