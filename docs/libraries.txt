@@ -1,0 +1,13 @@
+# Daftar Pustaka / Libraries yang Digunakan
+
+Backend (PHP / Composer):
+- laravel/framework (^13.0)
+- league/flysystem-aws-s3-v3 (^3.0)
+- phpunit/phpunit (^12.5)
+
+Frontend (Node / Vite):
+- tailwindcss (^4.0)
+- @tailwindcss/vite (^4.0)
+- alpinejs (^3.14)
+- vite (^8.0)
+- laravel-vite-plugin
