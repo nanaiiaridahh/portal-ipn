@@ -32,4 +32,10 @@ Daftar kendala nyata yang terjadi selama pengerjaan proyek dari Tahap 1 hingga s
    - **Penyebab:** Tahap 4 sengaja menggunakan data contoh sementara, namun integrasi Tahap 5a–5c belum diterapkan ulang ke controller publik.
    - **Solusi:** Mengembalikan `PublicPortalController` ke query Eloquent dengan `whereLike` (portabel MySQL & PostgreSQL), menambahkan `RateLimiter` di `AuthController`, membaca `ADMIN_EMAIL`/`ADMIN_PASSWORD` di `DatabaseSeeder`, serta menambah test unggah gambar (`Storage::fake('public')`). Seluruh 8 feature test lulus.
 
+7. **Tahap 6 — `cURL error 60: SSL certificate problem` saat Uji Supabase Storage S3 di Windows**
+   - **Gejala:** Saat menguji unggah ke Supabase Storage (`Storage::disk('s3')->put(...)`) dari PHP 8.3.38 lokal di Windows, muncul `cURL error 60: SSL certificate problem: unable to get local issuer certificate`.
+   - **Penyebab:** Instalasi PHP 8.3 baru dari WinGet belum memiliki path `curl.cainfo` dan `openssl.cafile` pada `php.ini`.
+   - **Solusi:** Mengarahkan `curl.cainfo` dan `openssl.cafile` di `php.ini` PHP 8.3 ke `C:\xampp82\apache\bin\curl-ca-bundle.crt`, lalu menguji ulang hingga `S3_PUT=YES` dan `S3_EXISTS=YES`.
+
+
 
