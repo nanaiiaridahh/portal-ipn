@@ -21,3 +21,9 @@ Daftar kendala nyata yang terjadi selama pengerjaan proyek dari Tahap 1 hingga s
    - **Gejala:** `project_create` dan `project_list` berhasil, namun pemanggilan `conversation_send_message` / `file_save` via MCP mengembalikan `Request contains an invalid argument` / `fetch failed`, dan `stitch.cmd status --json` melaporkan `canvas.present: false` di CLI.
    - **Penyebab:** API key tersimpan di credential plugin IDE sehingga CLI lokal belum membaca `STITCH_API_KEY`, dan skema argumen MCP Canvas V2 berbeda untuk pesan langsung.
    - **Solusi:** Proyek Stitch tetap dibuat melalui akun resmi, lalu spesifikasi desain (`DESIGN.md`) dan 4 halaman HTML referensi (`beranda.html`, `komoditas.html`, `komoditas-detail.html`, `admin-komoditas.html`) diekspor/disimpan ke folder `design/`.
+
+5. **Tahap 3 — `@opencode/cli` Tidak Membuat Shim `opencode.cmd` Saat Instalasi Pertama**
+   - **Gejala:** Setelah `npm install -g @opencode/cli`, perintah `opencode.cmd --version` tidak ditemukan karena skrip `postinstall.mjs` diblokir oleh pengaturan `allowScripts` npm.
+   - **Penyebab:** Kebijakan npm memblokir `install-scripts` paket baru secara default.
+   - **Solusi:** Menjalankan `npm.cmd install -g --allow-scripts=@opencode/cli @opencode/cli` sehingga binary terpasang dan `opencode.cmd --version` menghasilkan `opencode v2.6.7`.
+
