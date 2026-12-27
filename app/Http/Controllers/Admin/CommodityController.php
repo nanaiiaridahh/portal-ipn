@@ -28,6 +28,12 @@ class CommodityController extends Controller
         return view('admin.commodities.index', [
             'commodities' => $commodities,
             'search' => $search,
+            'kpi' => [
+                'total' => Commodity::count(),
+                'panen' => Commodity::where('status', 'panen')->count(),
+                'aktif' => Commodity::where('status', 'aktif')->count(),
+                'uji_coba' => Commodity::where('status', 'uji_coba')->count(),
+            ],
         ]);
     }
 
