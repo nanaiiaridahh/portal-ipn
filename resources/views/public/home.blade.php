@@ -115,7 +115,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
             <div class="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Modul Khusus Kebun Percobaan</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#D97706]">Kebun Percobaan</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-[#14532D] mt-1">Katalog Komoditas Kebun Percobaan</h2>
                     <p class="text-xs sm:text-sm text-stone-600 mt-1">Pantau perkembangan komoditas pertanian yang dibudidayakan dan diteliti di IPN.</p>
                 </div>

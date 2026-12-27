@@ -5,7 +5,7 @@
 @section('content')
 <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7">
     <div class="space-y-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-[#ECFDF5] text-[#14532D] border border-emerald-200 text-xs font-bold uppercase tracking-wider">Modul Khusus Kebun Percobaan</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-[#ECFDF5] text-[#14532D] border border-emerald-200 text-xs font-bold uppercase tracking-wider">Kebun Percobaan</span>
         <h1 class="text-2xl sm:text-4xl font-extrabold text-[#14532D] leading-tight">Katalog Komoditas Kebun Percobaan</h1>
         <p class="text-sm text-stone-600 max-w-2xl">
             Telusuri varietas tanaman pangan, hortikultura, perkebunan, dan biofarmaka yang sedang dibudidayakan serta diteliti di kebun percobaan Institut Pertanian Nusantara.
