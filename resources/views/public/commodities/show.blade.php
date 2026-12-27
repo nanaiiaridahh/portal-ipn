@@ -22,14 +22,26 @@
         </div>
 
         <div class="lg:col-span-7 space-y-4">
+            @php
+                $statusLabel = match ($commodity->status) {
+                    'panen' => 'Siap Panen',
+                    'uji_coba' => 'Uji Coba',
+                    default => 'Aktif',
+                };
+                $statusClasses = match ($commodity->status) {
+                    'panen' => 'bg-[#D97706] text-white',
+                    'uji_coba' => 'bg-stone-700 text-white',
+                    default => 'bg-[#166534] text-white',
+                };
+            @endphp
             <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#14532D] text-xs font-semibold">{{ $commodity->category }}</span>
-                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold uppercase">{{ str_replace('_', ' ', $commodity->status) }}</span>
+                <span class="px-3 py-1 rounded-full bg-[#ECFDF5] text-[#14532D] border border-emerald-300 text-xs font-bold">{{ $commodity->category }}</span>
+                <span class="px-3 py-1 rounded-full {{ $statusClasses }} text-xs font-bold uppercase tracking-wide">{{ $statusLabel }}</span>
             </div>
 
             <div>
-                <h1 class="text-2xl sm:text-3xl font-bold text-[#14532D]">{{ $commodity->name }}</h1>
-                <p class="text-sm italic text-stone-500 mt-1">{{ $commodity->scientific_name }}</p>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#14532D] leading-tight">{{ $commodity->name }}</h1>
+                <p class="text-base italic text-stone-600 mt-1">{{ $commodity->scientific_name }}</p>
             </div>
 
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm bg-[#FAFAF9] p-4 rounded-xl border border-stone-200">
@@ -43,7 +55,7 @@
                 </div>
                 <div>
                     <dt class="text-xs text-stone-500">Status Budidaya</dt>
-                    <dd class="font-semibold text-amber-700 uppercase">{{ str_replace('_', ' ', $commodity->status) }}</dd>
+                    <dd class="font-bold text-[#14532D] uppercase">{{ $statusLabel }}</dd>
                 </div>
                 <div>
                     <dt class="text-xs text-stone-500">Kode Slug</dt>
