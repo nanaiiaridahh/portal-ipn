@@ -25,7 +25,7 @@ class PortalFeatureTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Institut Pertanian Nusantara')
-            ->assertSee('Katalog Komoditas Unggulan');
+            ->assertSee('Katalog Komoditas Kebun Percobaan');
 
         $this->get('/komoditas')
             ->assertOk()
