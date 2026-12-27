@@ -6,7 +6,7 @@
     <title>@yield('title', 'Institut Pertanian Nusantara (IPN)')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#FAFAF9] text-stone-900 antialiased min-h-screen flex flex-col">
+<body class="bg-[#FAFAF9] text-stone-900 antialiased min-h-screen flex flex-col overflow-x-hidden">
     <header x-data="{ open: false }" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">

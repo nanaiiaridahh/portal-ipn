@@ -95,24 +95,38 @@
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @forelse($commodities as $commodity)
-                    <article class="rounded-2xl border border-stone-200 overflow-hidden bg-[#FAFAF9] flex flex-col">
-                        <div class="h-44 bg-emerald-100 flex items-center justify-center overflow-hidden">
+                    @php
+                        $statusLabel = match ($commodity->status) {
+                            'panen' => 'Siap Panen',
+                            'uji_coba' => 'Uji Coba',
+                            default => 'Aktif',
+                        };
+                        $statusClasses = match ($commodity->status) {
+                            'panen' => 'bg-[#D97706] text-white',
+                            'uji_coba' => 'bg-stone-700 text-white',
+                            default => 'bg-[#166534] text-white',
+                        };
+                    @endphp
+                    <article class="rounded-2xl border border-stone-200 overflow-hidden bg-white shadow-sm hover:shadow-md transition flex flex-col">
+                        <div class="h-48 bg-[#ECFDF5] flex items-center justify-center overflow-hidden">
                             @if($commodity->image_path)
                                 <img src="{{ \App\Support\ImageUploader::url($commodity->image_path) }}" alt="{{ $commodity->name }}" class="w-full h-full object-cover">
                             @else
-                                <span class="text-emerald-800 text-xs font-semibold px-4 text-center">{{ $commodity->name }}</span>
+                                <span class="text-[#14532D] text-xs font-semibold px-4 text-center">{{ $commodity->name }}</span>
                             @endif
                         </div>
                         <div class="p-5 space-y-2.5 flex-1 flex flex-col">
                             <div class="flex items-center justify-between gap-2 text-xs">
-                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#14532D] font-semibold">{{ $commodity->category }}</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold uppercase">{{ str_replace('_', ' ', $commodity->status) }}</span>
+                                <span class="px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#14532D] border border-emerald-300 font-bold">{{ $commodity->category }}</span>
+                                <span class="px-2.5 py-1 rounded-full {{ $statusClasses }} font-bold uppercase tracking-wide">{{ $statusLabel }}</span>
                             </div>
-                            <h3 class="font-bold text-lg text-stone-900">{{ $commodity->name }}</h3>
-                            <p class="text-xs italic text-stone-500">{{ $commodity->scientific_name }}</p>
+                            <div>
+                                <h3 class="font-extrabold text-lg text-[#14532D] leading-snug">{{ $commodity->name }}</h3>
+                                <p class="text-sm italic text-stone-600 mt-0.5">{{ $commodity->scientific_name }}</p>
+                            </div>
                             <p class="text-xs text-stone-600">{{ $commodity->plot_location }} &bull; {{ $commodity->harvest_season }}</p>
-                            <div class="pt-2 mt-auto">
-                                <a href="{{ route('public.commodities.show', $commodity->slug) }}" class="text-sm font-semibold text-[#14532D] hover:underline">Lihat Detail &rarr;</a>
+                            <div class="pt-2 mt-auto border-t border-stone-100">
+                                <a href="{{ route('public.commodities.show', $commodity->slug) }}" class="text-sm font-bold text-[#14532D] hover:text-[#D97706] transition">Lihat Detail &rarr;</a>
                             </div>
                         </div>
                     </article>

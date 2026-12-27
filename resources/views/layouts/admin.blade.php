@@ -6,33 +6,33 @@
     <title>@yield('title', 'Admin Panel — IPN')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body x-data="{ sidebarOpen: false }" class="bg-stone-100 text-stone-900 antialiased min-h-screen flex flex-col md:flex-row">
+<body x-data="{ sidebarOpen: false }" class="bg-[#FAFAF9] text-stone-900 antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
     {{-- Mobile Topbar --}}
-    <header class="md:hidden bg-[#14532D] text-white px-4 h-14 flex items-center justify-between">
+    <header class="md:hidden bg-[#14532D] text-white px-4 h-14 flex items-center justify-between shadow-sm">
         <span class="font-bold text-sm">Admin IPN ({{ strtoupper(auth()->user()->role) }})</span>
-        <button @click="sidebarOpen = !sidebarOpen" type="button" class="px-3 py-1.5 rounded bg-white/15 text-xs font-semibold">Menu</button>
+        <button @click="sidebarOpen = !sidebarOpen" type="button" class="px-3 py-1.5 rounded-lg bg-[#166534] border border-emerald-500/40 text-xs font-semibold">Menu</button>
     </header>
 
     {{-- Sidebar --}}
-    <aside :class="sidebarOpen ? 'block' : 'hidden md:flex'" class="w-full md:w-64 bg-[#14532D] text-white p-5 flex-col justify-between shrink-0">
+    <aside :class="sidebarOpen ? 'block' : 'hidden md:flex'" class="w-full md:w-64 bg-[#14532D] text-white p-5 flex-col justify-between shrink-0 shadow-lg">
         <div class="space-y-6">
-            <div class="hidden md:block">
-                <p class="font-bold text-lg">Portal Admin IPN</p>
+            <div class="hidden md:block pb-4 border-b border-emerald-800/80">
+                <p class="font-extrabold text-lg tracking-tight">Portal Admin IPN</p>
                 <p class="text-xs text-emerald-200 mt-0.5">{{ auth()->user()->name }}</p>
             </div>
 
-            <nav class="space-y-1 text-sm">
-                <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-white/20 font-semibold' : 'hover:bg-white/10' }}">Dashboard</a>
-                <a href="{{ route('admin.commodities.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.commodities.*') ? 'bg-white/20 font-semibold' : 'hover:bg-white/10' }}">Katalog Komoditas</a>
-                <a href="{{ route('admin.news.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.news.*') ? 'bg-white/20 font-semibold' : 'hover:bg-white/10' }}">Berita</a>
-                <a href="{{ route('admin.announcements.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.announcements.*') ? 'bg-white/20 font-semibold' : 'hover:bg-white/10' }}">Pengumuman</a>
+            <nav class="space-y-1.5 text-sm">
+                <a href="{{ route('admin.dashboard') }}" class="block px-3.5 py-2.5 rounded-lg transition {{ request()->routeIs('admin.dashboard') ? 'bg-[#166534] border-l-4 border-[#D97706] font-bold text-white shadow-sm' : 'text-emerald-100 hover:bg-[#166534]/60' }}">Dashboard</a>
+                <a href="{{ route('admin.commodities.index') }}" class="block px-3.5 py-2.5 rounded-lg transition {{ request()->routeIs('admin.commodities.*') ? 'bg-[#166534] border-l-4 border-[#D97706] font-bold text-white shadow-sm' : 'text-emerald-100 hover:bg-[#166534]/60' }}">Katalog Komoditas</a>
+                <a href="{{ route('admin.news.index') }}" class="block px-3.5 py-2.5 rounded-lg transition {{ request()->routeIs('admin.news.*') ? 'bg-[#166534] border-l-4 border-[#D97706] font-bold text-white shadow-sm' : 'text-emerald-100 hover:bg-[#166534]/60' }}">Berita</a>
+                <a href="{{ route('admin.announcements.index') }}" class="block px-3.5 py-2.5 rounded-lg transition {{ request()->routeIs('admin.announcements.*') ? 'bg-[#166534] border-l-4 border-[#D97706] font-bold text-white shadow-sm' : 'text-emerald-100 hover:bg-[#166534]/60' }}">Pengumuman</a>
 
                 @if(auth()->user()->isAdmin())
-                    <div class="pt-3 mt-3 border-t border-emerald-800 space-y-1">
-                        <p class="px-3 text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Master Admin</p>
-                        <a href="{{ route('admin.study-programs.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.study-programs.*') ? 'bg-white/20 font-semibold' : 'hover:bg-white/10' }}">Program Studi</a>
-                        <a href="{{ route('admin.facilities.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.facilities.*') ? 'bg-white/20 font-semibold' : 'hover:bg-white/10' }}">Fasilitas</a>
-                        <a href="{{ route('admin.users.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.users.*') ? 'bg-white/20 font-semibold' : 'hover:bg-white/10' }}">Manajemen Pengguna</a>
+                    <div class="pt-3 mt-3 border-t border-emerald-800 space-y-1.5">
+                        <p class="px-3.5 text-[11px] uppercase tracking-wider text-amber-300 font-bold">Master Admin</p>
+                        <a href="{{ route('admin.study-programs.index') }}" class="block px-3.5 py-2.5 rounded-lg transition {{ request()->routeIs('admin.study-programs.*') ? 'bg-[#166534] border-l-4 border-[#D97706] font-bold text-white shadow-sm' : 'text-emerald-100 hover:bg-[#166534]/60' }}">Program Studi</a>
+                        <a href="{{ route('admin.facilities.index') }}" class="block px-3.5 py-2.5 rounded-lg transition {{ request()->routeIs('admin.facilities.*') ? 'bg-[#166534] border-l-4 border-[#D97706] font-bold text-white shadow-sm' : 'text-emerald-100 hover:bg-[#166534]/60' }}">Fasilitas</a>
+                        <a href="{{ route('admin.users.index') }}" class="block px-3.5 py-2.5 rounded-lg transition {{ request()->routeIs('admin.users.*') ? 'bg-[#166534] border-l-4 border-[#D97706] font-bold text-white shadow-sm' : 'text-emerald-100 hover:bg-[#166534]/60' }}">Manajemen Pengguna</a>
                     </div>
                 @endif
             </nav>

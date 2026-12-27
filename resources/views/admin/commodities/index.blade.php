@@ -40,11 +40,11 @@
                         <td class="px-4 py-3">
                             <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold uppercase">{{ str_replace('_', ' ', $item->status) }}</span>
                         </td>
-                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-3">
-                            <a href="{{ route('admin.commodities.edit', $item) }}" class="text-[#14532D] font-semibold hover:underline">Edit</a>
+                        <td class="px-4 py-3.5 text-right whitespace-nowrap space-x-2">
+                            <a href="{{ route('admin.commodities.edit', $item) }}" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#ECFDF5] text-[#14532D] border border-emerald-300 text-xs font-bold hover:bg-emerald-100 transition">Edit</a>
                             <form method="POST" action="{{ route('admin.commodities.destroy', $item) }}" class="inline" onsubmit="return confirm('Hapus komoditas ini?')">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="text-red-600 font-semibold hover:underline">Hapus</button>
+                                <button type="submit" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100 transition">Hapus</button>
                             </form>
                         </td>
                     </tr>
